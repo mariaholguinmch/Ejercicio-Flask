@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ejercicio 1</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Formulario de Notas</h2>
+        <form method="POST">
+            <input type="number" name="nota1" placeholder="Nota 1" min="10" max="70" required>
+            <input type="number" name="nota2" placeholder="Nota 2" min="10" max="70" required>
+            <input type="number" name="nota3" placeholder="Nota 3" min="10" max="70" required>
+            <input type="number" name="asistencia" placeholder="Asistencia (%)" min="0" max="100" required>
+            <button type="submit">Enviar</button>
+        </form>
+
+        {% if resultado is not none %}
+            <div class="result">
+                <p>Promedio: {{ resultado }}</p>
+                <p>Estado: {{ estado }}</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
